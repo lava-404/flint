@@ -81,8 +81,8 @@ worker.on("failed", async (job, error) => {
   const id = job?.data.executionId;
   if (!id || !job.finishedOn) return;
   try {
-    const execution = await db.execution.update({ where: { id }, data: { status: "failed", error: error.message }, include: { workflow: true } });
     await db.step.updateMany({ where: { executionId: id, status: "running" }, data: { status: "failed", error: error.message } });
+    const execution = await db.execution.update({ where: { id }, data: { status: "failed", error: error.message }, include: { workflow: true } });
     await publisher.publish("flint:events", JSON.stringify({ userId: execution.workflow.userId, executionId: id, status: "failed" }));
   } catch (cause) {
     console.error(cause);

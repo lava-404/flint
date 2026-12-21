@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx src/api.ts"
+    "start": "tsx --env-file-if-exists=../../.env src/api.ts"
   },
   "dependencies": {
     "@flint/shared": "1.0.0",

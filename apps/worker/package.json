@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx src/worker.ts"
+    "start": "tsx --env-file-if-exists=../../.env src/worker.ts"
   },
   "dependencies": {
     "@flint/shared": "1.0.0",

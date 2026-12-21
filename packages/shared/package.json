@@ -9,7 +9,7 @@
   },
   "scripts": {
     "generate": "prisma generate",
-    "push": "prisma db push --skip-generate"
+    "push": "node --env-file-if-exists=../../.env ../../node_modules/prisma/build/index.js db push --skip-generate"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",

@@ -4,7 +4,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
 import { io, type Socket } from "socket.io-client";
-import { db, queue, redis } from "../src/shared.js";
+import { db, queue, redis } from "@flint/shared";
 const store = redis();
 
 const base = "http://127.0.0.1:4100";
@@ -22,8 +22,8 @@ let api: ChildProcess;
 
 const start = (file: string, preload: string[] = []) =>
   spawn(process.execPath, ["--import", "tsx", ...preload, file], { env: { ...process.env, PORT: "4100", WORKER_LOCK_MS: "2000" }, stdio: ["ignore", "ignore", "inherit"] });
-const worker = (preload = ["--import", "./test/allow-loopback.mjs"]) => {
-  const child = start("src/worker.ts", preload);
+const worker = (preload = ["--import", "./tests/allow-loopback.mjs"]) => {
+  const child = start("apps/worker/src/worker.ts", preload);
   children.push(child);
   return child;
 };
@@ -58,7 +58,7 @@ let alice: string;
 let bob: string;
 before(async () => {
   await new Promise<void>((done) => target.listen(0, "127.0.0.1", done));
-  api = start("src/api.ts");
+  api = start("apps/api/src/api.ts");
   await until(async () => (await fetch(base)).status);
   [alice, bob] = [await user(), await user()];
 });

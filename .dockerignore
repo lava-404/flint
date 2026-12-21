@@ -1,5 +1,6 @@
 node_modules
 .env
 .git
-apps/web
+**/.next
+**/node_modules
 *.rdb

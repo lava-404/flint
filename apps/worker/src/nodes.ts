@@ -1,9 +1,9 @@
 import { lookup } from "node:dns/promises";
 import { BlockList, isIP } from "node:net";
 import { Agent, fetch } from "undici";
-import { db, decrypt } from "../shared.js";
+import { db, decrypt } from "@flint/shared";
 import { render } from "./template.js";
-import type { Node } from "./definition.js";
+import type { Node } from "@flint/shared/definition";
 
 const blocked = new BlockList();
 for (const [ip, bits] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12], ["192.168.0.0", 16]] as const) blocked.addSubnet(ip, bits);

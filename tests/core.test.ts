@@ -1,8 +1,8 @@
-import { render } from "../src/engine/template.js";
+import { render } from "../apps/worker/src/template.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { definitionSchema, sort, isActive } from "../src/engine/definition.js";
-import { hash, verify, sign, userFrom } from "../src/auth.js";
+import { definitionSchema, sort, isActive } from "@flint/shared/definition";
+import { hash, verify, sign, userFrom } from "../apps/api/src/auth.js";
 
 const node = (id: string, type = "transform") => ({ id, type, config: {} });
 const branch = definitionSchema.parse({

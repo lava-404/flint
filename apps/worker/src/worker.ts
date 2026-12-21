@@ -1,7 +1,7 @@
 import { Worker, DelayedError, type Job } from "bullmq";
-import { db, redis, jobOptions } from "./shared.js";
-import { sort, isActive, type Definition } from "./engine/definition.js";
-import { runNode } from "./engine/nodes.js";
+import { db, redis, jobOptions } from "@flint/shared";
+import { sort, isActive, type Definition } from "@flint/shared/definition";
+import { runNode } from "./nodes.js";
 
 const publisher = redis();
 const lockMs = Number(process.env.WORKER_LOCK_MS ?? 30_000);

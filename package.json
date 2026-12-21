@@ -3,32 +3,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "api": "tsx src/api.ts",
-    "worker": "tsx src/worker.ts",
-    "typecheck": "tsc",
-    "test": "tsx --test --test-concurrency=1 --test-timeout=180000 test/*.test.ts"
+    "dev:api": "npm start -w @flint/api",
+    "dev:worker": "npm start -w @flint/worker",
+    "dev:web": "npm run dev -w @flint/web",
+    "db:generate": "npm run generate -w @flint/shared",
+    "db:push": "npm run push -w @flint/shared",
+    "typecheck": "tsc && npm run typecheck -w @flint/web",
+    "build": "npm run build -w @flint/web",
+    "test": "tsx --test --test-concurrency=1 --test-timeout=180000 tests/*.test.ts"
   },
-  "dependencies": {
-    "@prisma/client": "^6.5.0",
-    "bullmq": "^5.40.0",
-    "express": "^5.1.0",
-    "ioredis": "^5.4.0",
-    "jsonwebtoken": "^9.0.2",
-    "prisma": "^6.5.0",
-    "socket.io": "^4.8.0",
-    "tsx": "^4.19.0",
-    "undici": "^6.21.0",
-    "zod": "^3.24.0"
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.9"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
     "socket.io-client": "^4.8.4",
-    "typescript": "^5.9.3"
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+    "typescript": "^5.9.3",
+    "tsx": "^4.19.0"
+  }
 }

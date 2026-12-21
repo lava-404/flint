@@ -1,0 +1,21 @@
+{
+  "name": "@flint/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/runtime.ts",
+    "./definition": "./src/definition.ts"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "push": "prisma db push --skip-generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.5.0",
+    "prisma": "^6.5.0",
+    "bullmq": "^5.40.0",
+    "ioredis": "^5.4.0",
+    "zod": "^3.24.0"
+  }
+}

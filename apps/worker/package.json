@@ -1,0 +1,15 @@
+{
+  "name": "@flint/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/worker.ts"
+  },
+  "dependencies": {
+    "@flint/shared": "1.0.0",
+    "bullmq": "^5.40.0",
+    "undici": "^6.21.0",
+    "tsx": "^4.19.0"
+  }
+}

@@ -4,9 +4,10 @@ import { randomBytes } from "node:crypto";
 import { hash, verify, sign, userFrom, limit } from "./auth.js";
 import { Server } from "socket.io";
 import { z } from "zod";
-import { db, queue, redis, encrypt, jobOptions, JWT_SECRET } from "./shared.js";
-import { definitionSchema, type Definition } from "./engine/definition.js";
+import { db, queue, redis, encrypt, jobOptions, required } from "@flint/shared";
+import { definitionSchema, type Definition } from "@flint/shared/definition";
 
+const JWT_SECRET = required("JWT_SECRET");
 const app = express();
 app.use(express.json({ limit: "256kb" }));
 

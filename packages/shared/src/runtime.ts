@@ -3,13 +3,12 @@ import { Queue } from "bullmq";
 import { Redis } from "ioredis";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
-const required = (name: string) => {
+export const required = (name: string) => {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is required`);
   return value;
 };
 
-export const JWT_SECRET = required("JWT_SECRET");
 const KEY = Buffer.from(required("ENCRYPTION_KEY"), "hex");
 if (KEY.length !== 32) throw new Error("ENCRYPTION_KEY must be 64 hex characters");
 

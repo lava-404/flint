@@ -10,14 +10,14 @@ x-app: &app
 services:
   api:
     <<: *app
-    command: sh -c "npx prisma db push --skip-generate && npm run api"
+    command: sh -c "npm run db:push && npm run dev:api"
     ports: ["127.0.0.1:4000:4000"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_started }
   worker:
     <<: *app
-    command: npm run worker
+    command: npm run dev:worker
     depends_on: [api, redis]
   postgres:
     image: postgres:17-alpine

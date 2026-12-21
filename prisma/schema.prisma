@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  password    String
+  workflows   Workflow[]
+  credentials Credential[]
+}
+model Workflow {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  name       String
+  definition Json
+  enabled    Boolean     @default(false)
+  secret     String
+  executions Execution[]
+}
+model Credential {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  name   String
+  data   String
+  @@unique([userId, name])
+}
+model Execution {
+  id         String   @id @default(cuid())
+  workflowId String
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  definition Json
+  status     String   @default("queued")
+  input      Json
+  error      String?
+  createdAt  DateTime @default(now())
+  steps      Step[]
+}
+model Step {
+  executionId String
+  execution   Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  nodeId      String
+  status      String
+  output      Json?
+  error       String?
+  attempts    Int       @default(1)
+  updatedAt   DateTime  @updatedAt
+  @@id([executionId, nodeId])
+}

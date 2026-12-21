@@ -1,0 +1,21 @@
+name: flint-test
+services:
+  tests:
+    build: .
+    command: sh -c "npx prisma db push --skip-generate && npm test"
+    environment:
+      DATABASE_URL: postgresql://flint@postgres:5432/flint_test
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: test-secret
+      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: flint, POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: flint_test }
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "flint"], interval: 2s }
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory-policy noeviction

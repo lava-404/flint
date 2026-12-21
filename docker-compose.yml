@@ -2,7 +2,7 @@ x-app: &app
   build: .
   restart: unless-stopped
   environment:
-    DATABASE_URL: ${DATABASE_URL:-postgresql://flint:${POSTGRES_PASSWORD:?required}@postgres:5432/flint}
+    DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://flint:${POSTGRES_PASSWORD:?required}@postgres:5432/flint}
     REDIS_URL: redis://redis:6379
     JWT_SECRET: ${JWT_SECRET:?required}
     ENCRYPTION_KEY: ${ENCRYPTION_KEY:?required}
@@ -19,13 +19,20 @@ services:
     <<: *app
     command: npm run dev:worker
     depends_on: [api, redis]
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
   postgres:
     image: postgres:17-alpine
+    ports: ["127.0.0.1:5432:5432"]
     environment: { POSTGRES_USER: flint, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?required}", POSTGRES_DB: flint }
     volumes: [pg:/var/lib/postgresql/data]
     healthcheck: { test: ["CMD", "pg_isready", "-U", "flint"], interval: 5s }
   redis:
     image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
     command: redis-server --appendonly yes --maxmemory-policy noeviction
     volumes: [redis:/data]
 volumes: { pg: {}, redis: {} }
